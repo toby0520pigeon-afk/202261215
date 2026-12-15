@@ -1,0 +1,3 @@
+/* 讓畫布佔滿整個視窗，不出現捲軸 */
+html, body { margin: 0; padding: 0; overflow: hidden; background: #222; }
+canvas { display: block; }

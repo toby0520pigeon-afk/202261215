@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 禁止手機雙指縮放，避免玩遊戲按按鈕時畫面亂跳 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 奇幻小鎮 - 電玩店大冒險</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 設定 importmap，讓 main.js 可以直接用 import * as THREE from 'three' 載入本地的 three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 遊戲畫布容器 -->
+  <div id="canvas-container"></div>
+
+  <!-- 畫面提示文字（例如：按 E 開門） -->
+  <div id="prompt-box" class="hidden">按 E 開門</div>
+
+  <!-- 過關得分橫幅（破關出來時顯示） -->
+  <div id="clear-banner" class="hidden">闖關完成！得分 0 / 3</div>
+
+  <!-- 進店與出店的黑色轉場遮罩 -->
+  <div id="fade-overlay"></div>
+
+  <!-- 覆蓋在最上層的全螢幕 p5.js 遊戲視窗 -->
+  <iframe id="game-frame" src="" title="電玩店闖關遊戲"></iframe>
+
+  <!-- 手機與平板專用的觸控操作介面 -->
+  <div id="mobile-controls">
+    <!-- 左下角方向鍵區 -->
+    <div class="dpad">
+      <button id="btn-up" class="ctrl-btn" aria-label="前進">↑</button>
+      <div class="dpad-middle">
+        <button id="btn-left" class="ctrl-btn" aria-label="左轉">←</button>
+        <button id="btn-down" class="ctrl-btn" aria-label="後退">↓</button>
+        <button id="btn-right" class="ctrl-btn" aria-label="右轉">→</button>
+      </div>
+    </div>
+
+    <!-- 右下角互動開門鍵 -->
+    <button id="btn-action" class="ctrl-btn action-btn" aria-label="開門">E</button>
+  </div>
+
+  <!-- 載入主程式（使用 ES Module 模式） -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>
